@@ -4,7 +4,7 @@
     "name": "Tree Feller",
     "description": "ตัดไม้ทีเดียวหมดต้นพร้อมใบไม้ธรรมชาติ เสียความทนทานขวานแค่ 1 หน่วย (ย่อตัวเพื่อตัดปกติ)",
     "uuid": "714e08f7-92e6-42eb-800a-b456ae644f08",
-    "version": [1, 0, 0],
+    "version": [1, 1, 0],
     "min_engine_version": [1, 26, 70]
   },
   "modules": [
@@ -12,14 +12,14 @@
       "description": "Tree Feller Behavior Data",
       "type": "data",
       "uuid": "fe3c76d7-665d-4bdf-8352-8225b76c2f50",
-      "version": [1, 0, 0]
+      "version": [1, 1, 0]
     },
     {
       "description": "Tree Feller Script Module",
       "type": "script",
       "language": "javascript",
       "uuid": "c9df2d67-4e15-42ea-9408-afc0156f9010",
-      "version": [1, 0, 0],
+      "version": [1, 1, 0],
       "entry": "scripts/main.js"
     }
   ],

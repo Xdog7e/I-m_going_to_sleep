@@ -17,7 +17,7 @@ Addon **Tree Feller** สำหรับตัดไม้ทีเดียว�
 ## โครงสร้างไฟล์
 ```text
 TreeFeller/
-├── TreeFeller.mcaddon
+├── TreeFeller-v1.1.0.mcaddon
 └── TreeFeller_BP/
     ├── manifest.json        # ข้อมูลแพ็ก, UUID, เวอร์ชัน Script API (@minecraft/server 2.12.0)
     ├── pack_icon.png        # ไอคอนแพ็ก
@@ -28,7 +28,17 @@ TreeFeller/
         └── config.js        # ค่าที่ปรับแต่งได้
 ```
 
+## การใช้งานคำสั่ง (เปิด/ปิด)
+ค่าเริ่มต้นเมื่อเข้าโลกครั้งแรกคือ **ปิด (`false`)** และจะจำค่าที่ตั้งไว้ตลอดแม้รีสตาร์ทโลก
+
+- เปิดใช้งาน: `/treefeller true` (หรือ `/treefeller:treefeller true`)
+- ปิดใช้งาน: `/treefeller false` (หรือ `/treefeller:treefeller false`)
+- เช็กสถานะปัจจุบัน: `/treefeller`
+
+*(ใช้ได้โดยไม่ต้องเปิด Cheats และไม่ต้องเปิด Experimental Features)*
+
 ## การตั้งค่า (`TreeFeller/TreeFeller_BP/scripts/config.js`)
+- `defaultEnabled`: `false` (สถานะเริ่มต้นเมื่อเข้าโลกครั้งแรก)
 - `maxLogs`: `256` (จำนวนท่อนไม้สูงสุดต่อครั้ง)
 - `blocksPerTick`: `16` (จำนวนบล็อกที่ลบต่อ 1 tick)
 - `leafSearchRadius`: `4` (ระยะค้นหาใบไม้ธรรมชาติรอบท่อนไม้)
@@ -37,12 +47,14 @@ TreeFeller/
 - `removeLeaves`: `true` (ลบใบไม้ธรรมชาติของต้นที่ตัดด้วยหรือไม่)
 
 ## วิธีติดตั้ง
-1. ดาวน์โหลดไฟล์ **`TreeFeller.mcaddon`** จากหน้า [Releases](../../releases)
+1. ดาวน์โหลดไฟล์ **`TreeFeller-v1.1.0.mcaddon`** จากหน้า [Releases](../../releases)
 2. เปิดไฟล์ด้วย **Minecraft Bedrock Edition** (เกมจะนำเข้าแพ็กอัตโนมัติ)
 3. ไปที่การตั้งค่าโลก → **Behavior Packs** → เปิดใช้งาน **Tree Feller**
 4. **ไม่ต้องเปิด** Experimental Features แล้วเข้าเล่นได้ทันที
+5. พิมพ์ `/treefeller true` ในแชทเพื่อเริ่มใช้งาน
 
 ## รายการทดสอบในเกม
+- **คำสั่งเปิด/ปิด**: ก่อนพิมพ์คำสั่งต้องตัดไม้ทีละบล็อก → พิมพ์ `/treefeller true` แล้วตัดต้นไม้ต้องล้มทั้งต้น → พิมพ์ `/treefeller false` แล้วต้องกลับมาตัดทีละบล็อก
 - **ต้นเล็ก**: ใช้ขวานตัดโคนต้น oak / birch / spruce 1 บล็อก → ล้มทั้งต้นพร้อมใบไม้และดรอปของปกติ
 - **ต้นใหญ่**: ตัดต้นใหญ่/กิ่งทแยง/ต้น 2×2 → ลบไม่เกิน 256 บล็อก และเกมไม่กระตุก
 - **ต้นที่อยู่ติดกัน**: ปลูกต้นชนิดเดียวกันใกล้กันจนใบไม้ชนกันแล้วตัด 1 ต้น → ใบไม้ของต้นข้างเคียงยังคงเหลืออยู่
